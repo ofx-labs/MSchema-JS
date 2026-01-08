@@ -1,0 +1,76 @@
+{
+  "name": "mschemajs",
+  "version": "1.0.0",
+  "description": "A TypeScript library for retrieving and formatting database schemas from multiple database types",
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "types": "./dist/types/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "pnpm run clean && pnpm run build:cjs && pnpm run build:esm && pnpm run build:types",
+    "build:cjs": "tsc -p tsconfig.cjs.json && echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json",
+    "build:esm": "tsc -p tsconfig.esm.json && echo '{\"type\":\"module\"}' > dist/esm/package.json",
+    "build:types": "tsc -p tsconfig.types.json",
+    "dev": "ts-node src/index.ts",
+    "watch": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "database",
+    "schema",
+    "mysql",
+    "postgresql",
+    "sqlite",
+    "mongodb",
+    "oceanbase",
+    "oracle",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^20.10.0",
+    "@types/pg": "^8.16.0",
+    "better-sqlite3": "^12.0.0",
+    "mongodb": "^6.3.0",
+    "mysql2": "^3.6.5",
+    "oceanbase": "^0.0.1",
+    "pg": "^8.11.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  },
+  "peerDependencies": {
+    "better-sqlite3": "^12.0.0",
+    "mongodb": "^6.0.0",
+    "mysql2": "^3.0.0",
+    "oceanbase": "^0.0.1",
+    "pg": "^8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "better-sqlite3": {
+      "optional": true
+    },
+    "mongodb": {
+      "optional": true
+    },
+    "mysql2": {
+      "optional": true
+    },
+    "oceanbase": {
+      "optional": true
+    },
+    "pg": {
+      "optional": true
+    }
+  }
+}
