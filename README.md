@@ -12,6 +12,8 @@ MSchemaJS is the JavaScript/TypeScript implementation of the [M-Schema](https://
 
 M-Schema is a semi-structured database schema representation format that transforms complex database information into a concise, LLM-friendly format, significantly enhancing SQL generation accuracy in Text-to-SQL applications.
 
+![](./docs/summary.png)
+
 ### M-Schema Format Example
 
 ```
